@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect width="512" height="512" rx="96" ry="96" fill="url(#bg)"/>
+  <!-- Subtle inner glow -->
+  <rect width="512" height="512" rx="96" ry="96" fill="url(#shine)" opacity="0.15"/>
+  <!-- Stylized W letterform -->
+  <path d="M108 140 L188 380 L256 220 L324 380 L404 140"
+        fill="none" stroke="#ffffff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Magic sparkle - top right -->
+  <g fill="#ffffff" opacity="0.95">
+    <!-- Main star -->
+    <path d="M420 80 L426 100 L446 106 L426 112 L420 132 L414 112 L394 106 L414 100 Z"/>
+    <!-- Small sparkle -->
+    <circle cx="456" cy="72" r="6"/>
+    <circle cx="380" cy="60" r="4"/>
+  </g>
+</svg>
