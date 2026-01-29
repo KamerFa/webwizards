@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Setup Subscriptions on Shopify — Complete Guide | WebWizards</title>
+    <meta name="description" content="Learn how to setup subscriptions on Shopify with this step-by-step guide. Discover the best subscription apps, pricing strategies, and tips to build recurring revenue.">
+    <meta name="keywords" content="how to setup subscriptions on shopify, shopify subscriptions, shopify recurring payments, subscription box shopify, shopify subscription app, recurring revenue shopify">
+    <link rel="canonical" href="https://webwizards.work/articles/shopify-subscriptions">
+    <meta name="robots" content="index, follow">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#111111">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="How to Setup Subscriptions on Shopify — Complete Guide">
+    <meta property="og:description" content="Step-by-step guide to setting up subscriptions on Shopify. Build recurring revenue with the right apps and strategies.">
+    <meta property="og:url" content="https://webwizards.work/articles/shopify-subscriptions">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="WebWizards">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Setup Subscriptions on Shopify — Complete Guide">
+    <meta name="twitter:description" content="Complete guide to setting up subscriptions on Shopify for recurring revenue.">
+
+    <!-- Schema.org Article -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to Setup Subscriptions on Shopify: Complete Guide",
+        "description": "A comprehensive step-by-step guide to setting up subscriptions on Shopify, including app selection, pricing strategies, and optimization tips.",
+        "author": {
+            "@type": "Organization",
+            "name": "WebWizards",
+            "url": "https://webwizards.work/"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "WebWizards"
+        },
+        "datePublished": "2025-01-29",
+        "dateModified": "2025-01-29",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://webwizards.work/articles/shopify-subscriptions"
+        }
+    }
+    </script>
+
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #111;
+            line-height: 1.7;
+            background: #fff;
+            font-feature-settings: 'cv11', 'ss01';
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* Header / Nav */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            border-bottom: 1px solid #eee;
+            backdrop-filter: blur(10px);
+        }
+        .nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #111;
+            letter-spacing: -0.5px;
+        }
+        .logo span { color: #000; }
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #555;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #000; }
+
+        /* Resources Dropdown */
+        .nav-dropdown {
+            position: relative;
+        }
+        .nav-dropdown-toggle {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #555;
+            transition: color 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+        .nav-dropdown-toggle:hover { color: #000; }
+        .nav-dropdown-toggle svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.2s;
+        }
+        .nav-dropdown.open .nav-dropdown-toggle svg {
+            transform: rotate(180deg);
+        }
+        .nav-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0.75rem;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+            padding: 0.5rem 0;
+        }
+        .nav-dropdown.open .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        .nav-dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.9rem;
+            color: #555;
+            transition: background 0.15s, color 0.15s;
+        }
+        .nav-dropdown-menu a:hover {
+            background: #f5f5f5;
+            color: #000;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: #000; color: #fff; }
+        .btn-primary:hover { background: #222; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+        .btn-accent { background: #10b981; color: #fff; }
+        .btn-accent:hover { background: #059669; box-shadow: 0 8px 24px rgba(16,185,129,0.25); }
+
+        /* Article Hero */
+        .article-hero {
+            padding: 9rem 0 3.5rem;
+            background: #fafafa;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .article-hero .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .article-hero h1 {
+            font-size: 2.75rem;
+            line-height: 1.15;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+        }
+        .article-hero h1 .highlight {
+            color: #000;
+            position: relative;
+            display: inline-block;
+        }
+        .article-hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0.1em;
+            left: 0;
+            width: 100%;
+            height: 0.15em;
+            background: #10b981;
+            z-index: -1;
+        }
+        .article-hero .meta {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Article Body */
+        .article-body {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 3.5rem 2rem 5rem;
+        }
+        .article-body h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #111;
+            margin: 2.75rem 0 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+        .article-body h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111;
+            margin: 2rem 0 0.75rem;
+            line-height: 1.3;
+        }
+        .article-body p {
+            font-size: 1.05rem;
+            color: #444;
+            margin-bottom: 1.25rem;
+        }
+        .article-body ul, .article-body ol {
+            margin: 0 0 1.5rem 1.5rem;
+            color: #444;
+        }
+        .article-body li {
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+        .article-body strong { color: #111; }
+        .article-body a.inline-link {
+            color: #10b981;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .article-body a.inline-link:hover { color: #059669; }
+        .highlight-box {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight-box p { margin-bottom: 0; color: #333; }
+        .step-number {
+            display: inline-block;
+            background: #111;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* CTA */
+        .article-cta {
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+        .article-cta h2 {
+            color: #fff;
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+        .article-cta p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            max-width: 520px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: rgba(255,255,255,0.6);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Mobile Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #111;
+            padding: 0.25rem;
+        }
+
+        /* Mobile Side Drawer */
+        .mobile-drawer-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .mobile-drawer-overlay.active {
+            opacity: 1;
+        }
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: #fff;
+            z-index: 201;
+            transition: right 0.3s ease;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+        .mobile-drawer.active {
+            right: 0;
+        }
+        .mobile-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        .mobile-drawer-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #111;
+            padding: 0.25rem;
+        }
+        .mobile-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+        }
+        .mobile-drawer-body a {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #333;
+            transition: background 0.15s;
+        }
+        .mobile-drawer-body a:hover {
+            background: #f5f5f5;
+        }
+        .mobile-drawer-section {
+            padding: 0.75rem 1.5rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .mobile-drawer-body .btn {
+            margin: 1rem 1.5rem;
+            text-align: center;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .article-hero h1 { font-size: 2.25rem; }
+        }
+        @media (max-width: 640px) {
+            .article-hero { padding: 7rem 0 2.5rem; }
+            .article-hero h1 { font-size: 1.85rem; }
+            .article-body h2 { font-size: 1.4rem; }
+            .article-body { padding: 2.5rem 1.5rem 4rem; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .mobile-drawer-overlay { display: block; pointer-events: none; }
+            .mobile-drawer-overlay.active { pointer-events: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="nav">
+            <a href="/" class="logo">Web<span>Wizards</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="/#services">Services</a>
+                <a href="/#how-it-works">Process</a>
+                <div class="nav-dropdown" id="resourcesDropdown">
+                    <button class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                        Resources
+                        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 4l4 4 4-4"/>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="/articles/ecommerce-upsells">Ecommerce Upsells Guide</a>
+                        <a href="/articles/shopify-subscriptions">Shopify Subscriptions Setup</a>
+                        <a href="/articles/increase-shopify-traffic">Increase Shopify Traffic</a>
+                        <a href="/articles/ecommerce-ai-enablement">AI Enablement Guide</a>
+                    </div>
+                </div>
+                <a href="/#faq">FAQ</a>
+                <a href="/#contact" class="btn btn-primary">Get Help Now</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">&#9776;</button>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer-overlay" id="drawerOverlay"></div>
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-header">
+            <a href="/" class="logo">Web<span>Wizards</span></a>
+            <button class="mobile-drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-drawer-body">
+            <a href="/#services">Services</a>
+            <a href="/#how-it-works">Process</a>
+            <a href="/#faq">FAQ</a>
+            <div class="mobile-drawer-section">Resources</div>
+            <a href="/articles/ecommerce-upsells">Ecommerce Upsells Guide</a>
+            <a href="/articles/shopify-subscriptions">Shopify Subscriptions Setup</a>
+            <a href="/articles/increase-shopify-traffic">Increase Shopify Traffic</a>
+            <a href="/articles/ecommerce-ai-enablement">AI Enablement Guide</a>
+            <a href="/#contact" class="btn btn-accent">Get Help Now</a>
+        </div>
+    </div>
+
+    <!-- Article Hero -->
+    <section class="article-hero">
+        <div class="container">
+            <h1>How to Setup Subscriptions on Shopify: <span class="highlight">Complete Guide</span></h1>
+            <p class="meta">Published by WebWizards &middot; January 2025</p>
+        </div>
+    </section>
+
+    <!-- Article Body -->
+    <article class="article-body">
+
+        <p>Learning <strong>how to setup subscriptions on Shopify</strong> is one of the smartest moves you can make for your ecommerce business. Subscriptions create predictable recurring revenue, increase customer lifetime value, and build a loyal customer base that keeps coming back automatically.</p>
+
+        <p>This guide walks you through everything you need to know — from choosing the right subscription app to pricing strategies that maximize retention.</p>
+
+        <div class="highlight-box">
+            <p><strong>Key takeaway:</strong> Shopify does not have native subscription functionality built into the core platform. You will need to use a third-party subscription app, but the setup is straightforward and the payoff is substantial.</p>
+        </div>
+
+        <h2>Why Subscriptions Matter for Ecommerce</h2>
+
+        <p>Subscription-based revenue is fundamentally different from one-time purchases. Instead of constantly acquiring new customers, you build a base of recurring revenue that grows month over month.</p>
+
+        <ul>
+            <li><strong>Predictable revenue.</strong> You know exactly how much recurring revenue is coming in, making it easier to plan inventory, staffing, and marketing spend.</li>
+            <li><strong>Higher lifetime value.</strong> A customer who subscribes for 12 months is worth far more than a one-time buyer.</li>
+            <li><strong>Lower acquisition costs.</strong> Since subscribers keep buying automatically, you do not need to spend as much on advertising to bring them back.</li>
+            <li><strong>Stronger customer relationships.</strong> Subscribers feel more connected to your brand and are more likely to refer friends.</li>
+        </ul>
+
+        <p>The subscription economy has grown massively. Consumers are now comfortable subscribing to everything from razors to coffee to vitamins. If your products are consumable or replenishable, subscriptions are a natural fit.</p>
+
+        <h2>Types of Shopify Subscriptions</h2>
+
+        <p>Before setting up subscriptions, decide which model fits your business:</p>
+
+        <h3>Subscribe and Save</h3>
+        <p>The most common model. Customers subscribe to receive the same product on a recurring basis (weekly, monthly, etc.) and get a discount — typically 10-20% off the regular price. This works best for consumable products like supplements, skincare, coffee, or pet food.</p>
+
+        <h3>Subscription Boxes</h3>
+        <p>Curated boxes of products delivered on a schedule. Each box can contain different items, creating a surprise element. Popular for niche categories like beauty, snacks, books, or hobby supplies.</p>
+
+        <h3>Membership / Access</h3>
+        <p>Customers pay a recurring fee for perks like exclusive discounts, early access to products, or members-only content. This works for brands with strong community appeal.</p>
+
+        <h3>Replenishment</h3>
+        <p>Automated reordering based on estimated product usage. Similar to subscribe-and-save, but often triggered by reminders or AI predictions of when the customer will run out.</p>
+
+        <h2><span class="step-number">1</span> Choose a Subscription App</h2>
+
+        <p>Shopify does not include subscription functionality natively, so you need to install a subscription app from the Shopify App Store. Here are the top options:</p>
+
+        <h3>Recharge</h3>
+        <p>The most popular subscription app for Shopify. Recharge powers subscriptions for thousands of stores, from small brands to enterprise companies. It offers robust features including customer portal, analytics, dunning management (handling failed payments), and integrations with email platforms like Klaviyo.</p>
+
+        <h3>Bold Subscriptions</h3>
+        <p>Another established player with strong customization options. Bold offers both subscription-and-save and build-a-box functionality. Good for stores that need flexibility in how they structure subscription offers.</p>
+
+        <h3>Seal Subscriptions</h3>
+        <p>A more affordable option that still covers the essentials. Seal is popular with smaller stores that want basic subscription functionality without the higher fees of Recharge or Bold.</p>
+
+        <h3>Appstle Subscriptions</h3>
+        <p>A newer entrant that has gained traction with competitive pricing and solid features. Appstle offers a free tier for stores with limited subscription orders, making it accessible for brands just starting out.</p>
+
+        <h3>Loop Subscriptions</h3>
+        <p>Focuses on reducing churn with features like subscription pausing, product swaps, and smart dunning. Loop is popular with DTC brands that prioritize retention.</p>
+
+        <div class="highlight-box">
+            <p><strong>How to choose:</strong> For most stores, Recharge or Appstle are solid starting points. Compare pricing (most charge a monthly fee plus a percentage of subscription revenue), and consider which integrations you need (email, SMS, analytics, etc.).</p>
+        </div>
+
+        <h2><span class="step-number">2</span> Install and Configure the App</h2>
+
+        <p>Once you have chosen your subscription app, installation is straightforward:</p>
+
+        <ol>
+            <li><strong>Install from the Shopify App Store.</strong> Go to the Shopify App Store, find your chosen app, and click Install. Authorize the app to access your store data.</li>
+            <li><strong>Configure general settings.</strong> Set your default subscription intervals (e.g., every 2 weeks, monthly, every 2 months). Most apps let you offer multiple interval options so customers can choose.</li>
+            <li><strong>Set up payment processing.</strong> Subscription apps handle recurring billing through Shopify Payments or your existing payment gateway. Follow the app's instructions to ensure payments are configured correctly.</li>
+            <li><strong>Enable the customer portal.</strong> Subscribers need a way to manage their subscription — update payment info, skip a delivery, swap products, or cancel. Most apps include a customer portal that you can customize with your branding.</li>
+        </ol>
+
+        <h2><span class="step-number">3</span> Create Subscription Products</h2>
+
+        <p>With the app installed, you need to enable subscriptions on specific products:</p>
+
+        <ul>
+            <li><strong>Select which products are subscribable.</strong> Not every product needs to be a subscription. Focus on consumables or products with natural replenishment cycles.</li>
+            <li><strong>Choose selling plans.</strong> Decide whether to offer subscription-only, one-time-only, or both. Most stores let customers choose between a one-time purchase and a subscription at a discounted rate.</li>
+            <li><strong>Set the subscription discount.</strong> 10-20% off is standard for subscribe-and-save. The discount needs to be meaningful enough to incentivize subscriptions but not so deep that it hurts your margins.</li>
+            <li><strong>Configure intervals.</strong> Offer intervals that match how quickly customers use the product. For a 30-day supply of vitamins, a monthly subscription makes sense. For coffee, you might offer weekly or bi-weekly options.</li>
+        </ul>
+
+        <h2><span class="step-number">4</span> Customize the Subscription Widget</h2>
+
+        <p>Subscription apps add a widget to your product pages that lets customers choose between one-time and subscription purchases. You will want to customize this to match your store's design:</p>
+
+        <ul>
+            <li><strong>Match your brand colors.</strong> Update the widget styles to use your brand's color palette and fonts.</li>
+            <li><strong>Highlight the savings.</strong> Make the discount prominent. Show both the regular price and the subscription price so customers see the value.</li>
+            <li><strong>Default to subscription.</strong> Consider having the subscription option pre-selected if subscriptions are your primary goal. Test this against having one-time selected by default.</li>
+            <li><strong>Mobile optimization.</strong> Ensure the widget works well on mobile devices. Most of your traffic is likely mobile, so this is critical.</li>
+        </ul>
+
+        <h2><span class="step-number">5</span> Set Up Subscription Emails</h2>
+
+        <p>Email communication is essential for subscription success. You need to keep subscribers informed and engaged:</p>
+
+        <ul>
+            <li><strong>Subscription confirmation.</strong> When someone subscribes, send a welcome email explaining what to expect, when their next order will ship, and how to manage their subscription.</li>
+            <li><strong>Upcoming order notifications.</strong> A few days before each renewal, email the customer to remind them an order is coming. Give them a chance to skip, swap products, or update their address.</li>
+            <li><strong>Payment failure alerts.</strong> If a subscription payment fails (expired card, insufficient funds), send clear instructions on how to update payment info. Most apps handle this automatically with dunning emails.</li>
+            <li><strong>Win-back emails.</strong> When someone cancels, trigger a win-back sequence offering an incentive to resubscribe.</li>
+        </ul>
+
+        <p>Most subscription apps integrate with Klaviyo, Mailchimp, and other email platforms to automate these flows.</p>
+
+        <h2><span class="step-number">6</span> Price Your Subscriptions Strategically</h2>
+
+        <p>Pricing strategy directly impacts both subscription uptake and profitability:</p>
+
+        <ul>
+            <li><strong>10% discount is the minimum.</strong> Anything less does not feel significant enough to commit to a subscription.</li>
+            <li><strong>15-20% is the sweet spot.</strong> This range feels meaningful to customers while preserving healthy margins.</li>
+            <li><strong>Consider tiered discounts.</strong> Offer bigger discounts for longer commitments or higher-value subscriptions. "Save 10% on monthly, 15% on bi-monthly, 20% on quarterly."</li>
+            <li><strong>Factor in retention.</strong> A smaller margin per order is often worth it when you consider the lifetime value of a subscriber who stays for 12+ months.</li>
+            <li><strong>Free shipping for subscribers.</strong> If you normally charge for shipping, offering free shipping to subscribers is a powerful incentive that feels like added value without a price cut.</li>
+        </ul>
+
+        <h2><span class="step-number">7</span> Reduce Churn and Increase Retention</h2>
+
+        <p>Getting subscribers is only half the battle. Keeping them is where the real value is built:</p>
+
+        <ul>
+            <li><strong>Make it easy to pause, not cancel.</strong> When subscribers want to take a break, offer a pause option instead of cancellation. Many customers who pause will resume.</li>
+            <li><strong>Allow product swaps.</strong> Let subscribers change which products they receive without canceling. Someone might want to try a different flavor or variant.</li>
+            <li><strong>Offer skip options.</strong> If a customer has too much product, let them skip the next order. This prevents cancellations due to product buildup.</li>
+            <li><strong>Send surprise perks.</strong> Occasional freebies, exclusive products, or handwritten notes make subscribers feel valued and reduce churn.</li>
+            <li><strong>Exit surveys.</strong> When someone does cancel, ask why. Use this feedback to improve your offering and address common objections.</li>
+        </ul>
+
+        <div class="highlight-box">
+            <p><strong>Churn math:</strong> Reducing monthly churn from 8% to 5% dramatically increases average subscriber lifetime. At 8% churn, average lifetime is 12.5 months. At 5% churn, it is 20 months. That is 60% more revenue per subscriber.</p>
+        </div>
+
+        <h2><span class="step-number">8</span> Promote Your Subscriptions</h2>
+
+        <p>Subscriptions will not sell themselves. You need to actively promote them:</p>
+
+        <ul>
+            <li><strong>Homepage real estate.</strong> Feature subscriptions prominently on your homepage. "Subscribe and save 15%" should be visible above the fold.</li>
+            <li><strong>Product page emphasis.</strong> On product pages, make the subscription option stand out. Use visual hierarchy to draw attention to the savings.</li>
+            <li><strong>Post-purchase upsells.</strong> After someone makes a one-time purchase, offer them the chance to convert to a subscription. Learn more in our <a href="/articles/ecommerce-upsells" class="inline-link">ecommerce upsells guide</a>.</li>
+            <li><strong>Email campaigns.</strong> Promote subscriptions to your existing customer list. Past buyers are the most likely to subscribe.</li>
+            <li><strong>Paid ads.</strong> Run ads specifically promoting your subscription offer. Subscription customers have higher LTV, so you can afford higher acquisition costs.</li>
+        </ul>
+
+        <h2>Common Mistakes to Avoid</h2>
+
+        <p>When setting up Shopify subscriptions, watch out for these pitfalls:</p>
+
+        <ul>
+            <li><strong>Making cancellation difficult.</strong> Frustrated customers will churn anyway and leave negative reviews. Make cancellation easy but offer alternatives like pausing or skipping.</li>
+            <li><strong>Ignoring failed payments.</strong> Payment failures are a major source of churn. Set up proper dunning sequences to recover failed payments before subscriptions lapse.</li>
+            <li><strong>Not testing the customer experience.</strong> Subscribe to your own products. Go through the entire flow from signup to renewal to cancellation. Fix any friction points.</li>
+            <li><strong>Offering too few intervals.</strong> Different customers have different usage rates. Offer enough interval options to accommodate various needs.</li>
+            <li><strong>Forgetting mobile optimization.</strong> If your subscription widget is clunky on mobile, you will lose conversions.</li>
+        </ul>
+
+        <h2>Measuring Subscription Success</h2>
+
+        <p>Track these key metrics to understand how your subscriptions are performing:</p>
+
+        <ul>
+            <li><strong>Monthly Recurring Revenue (MRR):</strong> The total predictable revenue from active subscriptions each month.</li>
+            <li><strong>Churn rate:</strong> The percentage of subscribers who cancel each month. Lower is better.</li>
+            <li><strong>Subscriber lifetime value:</strong> How much revenue the average subscriber generates before churning.</li>
+            <li><strong>Subscription conversion rate:</strong> What percentage of customers choose subscription vs one-time purchase.</li>
+            <li><strong>Payment recovery rate:</strong> What percentage of failed payments are successfully recovered through dunning.</li>
+        </ul>
+
+        <div class="highlight-box">
+            <p><strong>Need help?</strong> WebWizards helps Shopify stores set up and optimize subscriptions — from app selection and configuration to custom development and retention strategies. If you want to build recurring revenue, <a href="/#contact" class="inline-link" style="color:#10b981;">get in touch</a> for a free consultation.</p>
+        </div>
+
+    </article>
+
+    <!-- CTA -->
+    <section class="article-cta">
+        <h2>Ready to Build Recurring Revenue?</h2>
+        <p>WebWizards helps Shopify stores set up subscription systems that grow predictable, recurring revenue month after month.</p>
+        <a href="/#contact" class="btn btn-accent">Get a Free Consultation</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 WebWizards. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Desktop dropdown toggle
+        var dropdown = document.getElementById('resourcesDropdown');
+        var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+        toggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', dropdown.classList.contains('open'));
+        });
+        document.addEventListener('click', function(e) {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Mobile drawer
+        var mobileToggle = document.getElementById('mobileToggle');
+        var drawer = document.getElementById('mobileDrawer');
+        var overlay = document.getElementById('drawerOverlay');
+        var drawerClose = document.getElementById('drawerClose');
+
+        function openDrawer() {
+            drawer.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDrawer() {
+            drawer.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        mobileToggle.addEventListener('click', openDrawer);
+        drawerClose.addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', closeDrawer);
+
+        // Close drawer on link click
+        drawer.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', closeDrawer);
+        });
+    </script>
+
+</body>
+</html>

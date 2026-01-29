@@ -205,6 +205,64 @@
         }
         .nav-links a:hover { color: #000; }
 
+        /* Resources Dropdown */
+        .nav-dropdown {
+            position: relative;
+        }
+        .nav-dropdown-toggle {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #555;
+            transition: color 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+        .nav-dropdown-toggle:hover { color: #000; }
+        .nav-dropdown-toggle svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.2s;
+        }
+        .nav-dropdown.open .nav-dropdown-toggle svg {
+            transform: rotate(180deg);
+        }
+        .nav-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0.75rem;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+            padding: 0.5rem 0;
+        }
+        .nav-dropdown.open .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        .nav-dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.9rem;
+            color: #555;
+            transition: background 0.15s, color 0.15s;
+        }
+        .nav-dropdown-menu a:hover {
+            background: #f5f5f5;
+            color: #000;
+        }
+
         /* Buttons - Minimal & Bold */
         .btn {
             display: inline-block;
@@ -551,6 +609,83 @@
             padding: 0.25rem;
         }
 
+        /* Mobile Side Drawer */
+        .mobile-drawer-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .mobile-drawer-overlay.active {
+            opacity: 1;
+        }
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: #fff;
+            z-index: 201;
+            transition: right 0.3s ease;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+        .mobile-drawer.active {
+            right: 0;
+        }
+        .mobile-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        .mobile-drawer-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #111;
+            padding: 0.25rem;
+        }
+        .mobile-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+        }
+        .mobile-drawer-body a {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #333;
+            transition: background 0.15s;
+        }
+        .mobile-drawer-body a:hover {
+            background: #f5f5f5;
+        }
+        .mobile-drawer-section {
+            padding: 0.75rem 1.5rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .mobile-drawer-body .btn {
+            margin: 1rem 1.5rem;
+            text-align: center;
+            display: block;
+        }
+
         /* Responsive */
         @media (max-width: 900px) {
             h1 { font-size: 2.5rem; }
@@ -572,20 +707,9 @@
             section { padding: 4rem 0; }
             .hero { padding: 8rem 0 4rem; }
             .nav-links { display: none; }
-            .nav-links.active {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 72px;
-                left: 0;
-                width: 100%;
-                background: #fff;
-                padding: 1.5rem 2rem;
-                border-bottom: 1px solid #eee;
-                box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-                gap: 1.25rem;
-            }
             .mobile-toggle { display: block; }
+            .mobile-drawer-overlay { display: block; pointer-events: none; }
+            .mobile-drawer-overlay.active { pointer-events: auto; }
             .trust-items { gap: 2rem; }
             .hero-buttons { flex-direction: column; align-items: center; }
             .btn-large { width: 100%; max-width: 280px; text-align: center; }
@@ -602,6 +726,20 @@
                 <div class="nav-links" id="navLinks">
                     <a href="#services">Services</a>
                     <a href="#how-it-works">Process</a>
+                    <div class="nav-dropdown" id="resourcesDropdown">
+                        <button class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                            Resources
+                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 4l4 4 4-4"/>
+                            </svg>
+                        </button>
+                        <div class="nav-dropdown-menu">
+                            <a href="/articles/ecommerce-upsells">Ecommerce Upsells Guide</a>
+                            <a href="/articles/shopify-subscriptions">Shopify Subscriptions Setup</a>
+                            <a href="/articles/increase-shopify-traffic">Increase Shopify Traffic</a>
+                            <a href="/articles/ecommerce-ai-enablement">AI Enablement Guide</a>
+                        </div>
+                    </div>
                     <a href="#faq">FAQ</a>
                     <a href="#contact" class="btn btn-primary">Get Help Now</a>
                 </div>
@@ -609,6 +747,26 @@
             </nav>
         </div>
     </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer-overlay" id="drawerOverlay"></div>
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-header">
+            <a href="/" class="logo">Web<span>Wizards</span></a>
+            <button class="mobile-drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-drawer-body">
+            <a href="#services">Services</a>
+            <a href="#how-it-works">Process</a>
+            <a href="#faq">FAQ</a>
+            <div class="mobile-drawer-section">Resources</div>
+            <a href="/articles/ecommerce-upsells">Ecommerce Upsells Guide</a>
+            <a href="/articles/shopify-subscriptions">Shopify Subscriptions Setup</a>
+            <a href="/articles/increase-shopify-traffic">Increase Shopify Traffic</a>
+            <a href="/articles/ecommerce-ai-enablement">AI Enablement Guide</a>
+            <a href="#contact" class="btn btn-accent">Get Help Now</a>
+        </div>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -852,9 +1010,10 @@
                     <ul>
                         <li><a href="#how-it-works">How It Works</a></li>
                         <li><a href="#faq">FAQ</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                        <li><a href="/articles/ecommerce-ai-enablement">AI Guide</a></li>
+                        <li><a href="/articles/ecommerce-upsells">Upsells Guide</a></li>
+                        <li><a href="/articles/shopify-subscriptions">Subscriptions Guide</a></li>
                         <li><a href="/articles/increase-shopify-traffic">Traffic Guide</a></li>
+                        <li><a href="/articles/ecommerce-ai-enablement">AI Guide</a></li>
                     </ul>
                 </div>
             </div>
@@ -866,16 +1025,44 @@
 
     <!-- JavaScript -->
     <script>
-        // Mobile nav toggle
-        document.getElementById('mobileToggle').addEventListener('click', function() {
-            document.getElementById('navLinks').classList.toggle('active');
+        // Desktop dropdown toggle
+        var dropdown = document.getElementById('resourcesDropdown');
+        var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+        toggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', dropdown.classList.contains('open'));
+        });
+        document.addEventListener('click', function(e) {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
         });
 
-        // Close mobile nav on link click
-        document.querySelectorAll('.nav-links a').forEach(function(link) {
-            link.addEventListener('click', function() {
-                document.getElementById('navLinks').classList.remove('active');
-            });
+        // Mobile drawer
+        var mobileToggle = document.getElementById('mobileToggle');
+        var drawer = document.getElementById('mobileDrawer');
+        var overlay = document.getElementById('drawerOverlay');
+        var drawerClose = document.getElementById('drawerClose');
+
+        function openDrawer() {
+            drawer.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDrawer() {
+            drawer.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        mobileToggle.addEventListener('click', openDrawer);
+        drawerClose.addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', closeDrawer);
+
+        // Close drawer on link click
+        drawer.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', closeDrawer);
         });
 
         // FAQ accordion

@@ -12,7 +12,12 @@
     <!-- Favicon -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0ea5e9">
+    <meta name="theme-color" content="#111111">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Open Graph -->
     <meta property="og:title" content="How to Increase Shopify Traffic — 12 Proven Strategies">
@@ -43,7 +48,7 @@
             "name": "WebWizards"
         },
         "datePublished": "2025-01-26",
-        "dateModified": "2025-01-26",
+        "dateModified": "2025-01-29",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://webwizards.work/articles/increase-shopify-traffic"
@@ -52,106 +57,188 @@
     </script>
 
     <style>
+        /* Reset & Base */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            color: #0c1e2e;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #111;
             line-height: 1.7;
             background: #fff;
+            font-feature-settings: 'cv11', 'ss01';
+            -webkit-font-smoothing: antialiased;
         }
         a { text-decoration: none; color: inherit; }
 
-        /* Header */
+        /* Header / Nav */
         header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             z-index: 100;
-            background: rgba(255,255,255,0.97);
-            border-bottom: 1px solid #d0e8f5;
-            backdrop-filter: blur(6px);
+            background: rgba(255,255,255,0.95);
+            border-bottom: 1px solid #eee;
+            backdrop-filter: blur(10px);
         }
         .nav {
-            max-width: 1140px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 2rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 64px;
+            height: 72px;
         }
         .logo {
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             font-weight: 800;
-            color: #0c1e2e;
+            color: #111;
             letter-spacing: -0.5px;
         }
-        .logo span { color: #38bdf8; }
-        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .logo span { color: #000; }
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
         .nav-links a {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
             color: #555;
             transition: color 0.2s;
         }
-        .nav-links a:hover { color: #38bdf8; }
+        .nav-links a:hover { color: #000; }
+
+        /* Resources Dropdown */
+        .nav-dropdown {
+            position: relative;
+        }
+        .nav-dropdown-toggle {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #555;
+            transition: color 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+        .nav-dropdown-toggle:hover { color: #000; }
+        .nav-dropdown-toggle svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.2s;
+        }
+        .nav-dropdown.open .nav-dropdown-toggle svg {
+            transform: rotate(180deg);
+        }
+        .nav-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0.75rem;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+            padding: 0.5rem 0;
+        }
+        .nav-dropdown.open .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        .nav-dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.9rem;
+            color: #555;
+            transition: background 0.15s, color 0.15s;
+        }
+        .nav-dropdown-menu a:hover {
+            background: #f5f5f5;
+            color: #000;
+        }
+
+        /* Buttons */
         .btn {
             display: inline-block;
-            padding: 0.8rem 1.8rem;
-            border-radius: 6px;
+            padding: 0.85rem 2rem;
+            border-radius: 4px;
             font-weight: 600;
-            font-size: 1rem;
-            transition: transform 0.15s, box-shadow 0.15s;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
             cursor: pointer;
             border: none;
         }
-        .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(56,189,248,0.25); }
-        .btn-primary { background: #38bdf8; color: #fff; }
-        .btn-primary:hover { background: #0ea5e9; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: #000; color: #fff; }
+        .btn-primary:hover { background: #222; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+        .btn-accent { background: #10b981; color: #fff; }
+        .btn-accent:hover { background: #059669; box-shadow: 0 8px 24px rgba(16,185,129,0.25); }
 
         /* Article Hero */
         .article-hero {
-            padding: 8rem 0 3rem;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 9rem 0 3.5rem;
+            background: #fafafa;
             text-align: center;
+            border-bottom: 1px solid #eee;
         }
         .article-hero .container {
             max-width: 800px;
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 2rem;
         }
         .article-hero h1 {
-            font-size: 2.5rem;
-            line-height: 1.2;
-            font-weight: 700;
-            color: #0c1e2e;
+            font-size: 2.75rem;
+            line-height: 1.15;
+            font-weight: 800;
+            color: #111;
             margin-bottom: 1rem;
+            letter-spacing: -0.03em;
         }
-        .article-hero h1 .highlight { color: #38bdf8; }
+        .article-hero h1 .highlight {
+            color: #000;
+            position: relative;
+            display: inline-block;
+        }
+        .article-hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0.1em;
+            left: 0;
+            width: 100%;
+            height: 0.15em;
+            background: #10b981;
+            z-index: -1;
+        }
         .article-hero .meta {
             font-size: 0.95rem;
-            color: #888;
+            color: #666;
         }
 
         /* Article Body */
         .article-body {
             max-width: 780px;
             margin: 0 auto;
-            padding: 3rem 1.5rem 5rem;
+            padding: 3.5rem 2rem 5rem;
         }
         .article-body h2 {
             font-size: 1.75rem;
-            font-weight: 700;
-            color: #0c1e2e;
-            margin: 2.5rem 0 1rem;
-            line-height: 1.3;
+            font-weight: 800;
+            color: #111;
+            margin: 2.75rem 0 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
         }
         .article-body h3 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #0c1e2e;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111;
             margin: 2rem 0 0.75rem;
             line-height: 1.3;
         }
@@ -168,16 +255,16 @@
             margin-bottom: 0.5rem;
             font-size: 1.05rem;
         }
-        .article-body strong { color: #0c1e2e; }
+        .article-body strong { color: #111; }
         .article-body a.inline-link {
-            color: #0ea5e9;
+            color: #10b981;
             text-decoration: underline;
             text-underline-offset: 2px;
         }
-        .article-body a.inline-link:hover { color: #38bdf8; }
+        .article-body a.inline-link:hover { color: #059669; }
         .highlight-box {
-            background: #f0f9ff;
-            border-left: 4px solid #38bdf8;
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
             padding: 1.5rem 2rem;
             margin: 2rem 0;
             border-radius: 0 8px 8px 0;
@@ -185,7 +272,7 @@
         .highlight-box p { margin-bottom: 0; color: #333; }
         .strategy-number {
             display: inline-block;
-            background: #38bdf8;
+            background: #111;
             color: #fff;
             width: 32px;
             height: 32px;
@@ -200,58 +287,138 @@
 
         /* CTA */
         .article-cta {
-            background: linear-gradient(135deg, #0c1e2e 0%, #164e6e 100%);
+            background: #111;
             color: #fff;
             text-align: center;
-            padding: 4rem 1.5rem;
+            padding: 5rem 2rem;
         }
-        .article-cta h2 { color: #fff; font-size: 2rem; margin-bottom: 1rem; font-weight: 700; line-height: 1.2; }
+        .article-cta h2 {
+            color: #fff;
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
         .article-cta p {
-            color: rgba(255,255,255,0.8);
+            color: rgba(255,255,255,0.7);
             font-size: 1.1rem;
-            max-width: 560px;
+            max-width: 520px;
             margin: 0 auto 2rem;
+            line-height: 1.7;
         }
-        .article-cta .btn-primary { background: #38bdf8; }
-        .article-cta .btn-primary:hover { background: #7dd3fc; }
 
         /* Footer */
         footer {
-            background: #091520;
+            background: #111;
             color: rgba(255,255,255,0.6);
             padding: 2rem 0;
             text-align: center;
             font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
         }
 
-        /* Mobile */
+        /* Mobile Toggle */
         .mobile-toggle {
             display: none;
             background: none;
             border: none;
             font-size: 1.5rem;
             cursor: pointer;
-            color: #0c1e2e;
+            color: #111;
             padding: 0.25rem;
         }
+
+        /* Mobile Side Drawer */
+        .mobile-drawer-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .mobile-drawer-overlay.active {
+            opacity: 1;
+        }
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: #fff;
+            z-index: 201;
+            transition: right 0.3s ease;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+        .mobile-drawer.active {
+            right: 0;
+        }
+        .mobile-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        .mobile-drawer-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #111;
+            padding: 0.25rem;
+        }
+        .mobile-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+        }
+        .mobile-drawer-body a {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #333;
+            transition: background 0.15s;
+        }
+        .mobile-drawer-body a:hover {
+            background: #f5f5f5;
+        }
+        .mobile-drawer-section {
+            padding: 0.75rem 1.5rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .mobile-drawer-body .btn {
+            margin: 1rem 1.5rem;
+            text-align: center;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .article-hero h1 { font-size: 2.25rem; }
+        }
         @media (max-width: 640px) {
-            .article-hero h1 { font-size: 1.75rem; }
+            .article-hero { padding: 7rem 0 2.5rem; }
+            .article-hero h1 { font-size: 1.85rem; }
             .article-body h2 { font-size: 1.4rem; }
+            .article-body { padding: 2.5rem 1.5rem 4rem; }
             .nav-links { display: none; }
-            .nav-links.active {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 64px;
-                left: 0;
-                width: 100%;
-                background: #fff;
-                padding: 1.5rem;
-                border-bottom: 1px solid #d0e8f5;
-                box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-                gap: 1rem;
-            }
             .mobile-toggle { display: block; }
+            .mobile-drawer-overlay { display: block; pointer-events: none; }
+            .mobile-drawer-overlay.active { pointer-events: auto; }
         }
     </style>
 </head>
@@ -263,14 +430,47 @@
             <a href="/" class="logo">Web<span>Wizards</span></a>
             <div class="nav-links" id="navLinks">
                 <a href="/#services">Services</a>
-                <a href="/#how-it-works">How It Works</a>
-                <a href="/#why-us">Why Us</a>
+                <a href="/#how-it-works">Process</a>
+                <div class="nav-dropdown" id="resourcesDropdown">
+                    <button class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                        Resources
+                        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 4l4 4 4-4"/>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="/articles/ecommerce-upsells">Ecommerce Upsells Guide</a>
+                        <a href="/articles/shopify-subscriptions">Shopify Subscriptions Setup</a>
+                        <a href="/articles/increase-shopify-traffic">Increase Shopify Traffic</a>
+                        <a href="/articles/ecommerce-ai-enablement">AI Enablement Guide</a>
+                    </div>
+                </div>
                 <a href="/#faq">FAQ</a>
-                <a href="/#contact" class="btn btn-primary">Get Help</a>
+                <a href="/#contact" class="btn btn-primary">Get Help Now</a>
             </div>
             <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">&#9776;</button>
         </nav>
     </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer-overlay" id="drawerOverlay"></div>
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-header">
+            <a href="/" class="logo">Web<span>Wizards</span></a>
+            <button class="mobile-drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-drawer-body">
+            <a href="/#services">Services</a>
+            <a href="/#how-it-works">Process</a>
+            <a href="/#faq">FAQ</a>
+            <div class="mobile-drawer-section">Resources</div>
+            <a href="/articles/ecommerce-upsells">Ecommerce Upsells Guide</a>
+            <a href="/articles/shopify-subscriptions">Shopify Subscriptions Setup</a>
+            <a href="/articles/increase-shopify-traffic">Increase Shopify Traffic</a>
+            <a href="/articles/ecommerce-ai-enablement">AI Enablement Guide</a>
+            <a href="/#contact" class="btn btn-accent">Get Help Now</a>
+        </div>
+    </div>
 
     <!-- Article Hero -->
     <section class="article-hero">
@@ -471,7 +671,7 @@
         <p>Start with one or two strategies that address your biggest gaps, execute them well, and layer on additional channels over time. Consistency beats perfection — the stores that publish regularly, optimize continuously, and test new channels are the ones that see traffic grow quarter after quarter.</p>
 
         <div class="highlight-box">
-            <p><strong>Need help?</strong> WebWizards helps Shopify store owners increase traffic through technical SEO fixes, speed optimization, AI-powered tools, and smart store builds. If your traffic has plateaued or you are not sure where to start, <a href="/#contact" class="inline-link" style="color:#0ea5e9;">get in touch</a> and we will audit your store for free.</p>
+            <p><strong>Need help?</strong> WebWizards helps Shopify store owners increase traffic through technical SEO fixes, speed optimization, AI-powered tools, and smart store builds. If your traffic has plateaued or you are not sure where to start, <a href="/#contact" class="inline-link" style="color:#10b981;">get in touch</a> and we will audit your store for free.</p>
         </div>
 
     </article>
@@ -480,7 +680,7 @@
     <section class="article-cta">
         <h2>Ready to Increase Your Shopify Traffic?</h2>
         <p>WebWizards helps store owners drive more traffic with expert SEO, speed optimization, and AI-powered tools. Let us build your traffic engine.</p>
-        <a href="/#contact" class="btn btn-primary">Get a Free Store Audit</a>
+        <a href="/#contact" class="btn btn-accent">Get a Free Store Audit</a>
     </section>
 
     <!-- Footer -->
@@ -490,8 +690,44 @@
 
     <!-- JavaScript -->
     <script>
-        document.getElementById('mobileToggle').addEventListener('click', function() {
-            document.getElementById('navLinks').classList.toggle('active');
+        // Desktop dropdown toggle
+        var dropdown = document.getElementById('resourcesDropdown');
+        var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+        toggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', dropdown.classList.contains('open'));
+        });
+        document.addEventListener('click', function(e) {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Mobile drawer
+        var mobileToggle = document.getElementById('mobileToggle');
+        var drawer = document.getElementById('mobileDrawer');
+        var overlay = document.getElementById('drawerOverlay');
+        var drawerClose = document.getElementById('drawerClose');
+
+        function openDrawer() {
+            drawer.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDrawer() {
+            drawer.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        mobileToggle.addEventListener('click', openDrawer);
+        drawerClose.addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', closeDrawer);
+
+        // Close drawer on link click
+        drawer.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', closeDrawer);
         });
     </script>
 
